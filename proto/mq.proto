@@ -1,0 +1,79 @@
+syntax = "proto3";
+package mq;
+
+enum ExchangeType {
+  EXCHANGE_TYPE_UNSPECIFIED = 0;
+  DIRECT = 1;
+  FANOUT = 2;
+  TOPIC = 3;
+}
+
+enum ErrorCode {
+  OK = 0;
+  BAD_REQUEST = 1;
+  NOT_FOUND = 2;
+  TYPE_CONFLICT = 3;
+  UNROUTABLE = 4;
+  BUSY = 5;
+  INVALID_ACK = 6;
+  STORAGE_ERROR = 7;
+  PROTOCOL_ERROR = 8;
+}
+
+message DeclareExchange {
+  string name = 1;
+  ExchangeType type = 2;
+}
+
+message DeclareQueue {
+  string name = 1;
+}
+
+message Bind {
+  string exchange = 1;
+  string queue = 2;
+  string binding_key = 3;
+}
+
+message Subscribe {
+  string queue = 1;
+  uint32 prefetch = 2;
+}
+
+message Publish {
+  string exchange = 1;
+  string routing_key = 2;
+  string message_id = 3;
+  bytes body = 4;
+}
+
+message Delivery {
+  string queue = 1;
+  uint64 delivery_tag = 2;
+  string message_id = 3;
+  bytes body = 4;
+  bool redelivered = 5;
+}
+
+message Ack {
+  uint64 delivery_tag = 1;
+}
+
+message Result {
+  ErrorCode code = 1;
+  string detail = 2;
+}
+
+message Envelope {
+  uint64 request_id = 1;
+  oneof payload {
+    DeclareExchange declare_exchange = 2;
+    DeclareQueue declare_queue = 3;
+    Bind bind = 4;
+    Subscribe subscribe = 5;
+    Publish publish = 6;
+    Delivery delivery = 7;
+    Ack ack = 8;
+    Result result = 9;
+  }
+}

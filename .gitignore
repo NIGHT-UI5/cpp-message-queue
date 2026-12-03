@@ -1,0 +1,13 @@
+/build/
+/build-*/
+/.deps/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+compile_commands.json
+.vscode/
+.idea/
+*.swp
+.DS_Store
